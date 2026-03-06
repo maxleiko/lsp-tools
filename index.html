@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LSP Debugger</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <h1>LSP Debugger</h1>
+    <div class="header-info">
+      <span id="lsp-command"></span>
+      <span id="status">disconnected</span>
+      <button id="restart-btn">Restart LSP</button>
+      <button id="theme-btn" title="Toggle light/dark theme">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sidebar: message catalog + history -->
+    <aside id="sidebar">
+      <div class="sidebar-section" id="history-section">
+        <h3>
+          History
+          <span class="history-actions">
+            <button id="replay-history-btn" class="history-action-btn" title="Replay all from oldest to newest">Replay</button>
+            <button id="clear-history-btn" class="history-action-btn history-clear-btn" title="Clear history">Clear</button>
+          </span>
+        </h3>
+        <ul id="history-list">
+          <li class="history-empty">No history yet</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="resize-handle resize-col" id="resize-sidebar"></div>
+
+    <!-- Editor panel -->
+    <section id="editor">
+      <h2 id="editor-title">initialize</h2>
+      <div class="editor-controls">
+        <label>
+          Method
+          <div class="autocomplete-wrap">
+            <input type="text" id="method-input" value="initialize" autocomplete="off" />
+            <ul id="method-suggestions" class="suggestions" hidden></ul>
+          </div>
+        </label>
+        <label>
+          Type
+          <select id="type-select">
+            <option value="request">Request</option>
+            <option value="notification">Notification</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="params-editor" spellcheck="false" placeholder="JSON params..."></textarea>
+      <div class="editor-actions">
+        <button id="send-btn">Send (Ctrl+Enter)</button>
+      </div>
+    </section>
+
+    <div class="resize-handle resize-col" id="resize-editor"></div>
+
+    <!-- Message log -->
+    <section id="log-panel">
+      <div class="log-header-bar">
+        <h2>Messages</h2>
+        <div class="log-filters">
+          <input type="text" id="log-filter-text" placeholder="Filter..." />
+          <button id="filter-sent" class="filter-toggle active" data-dir="sent" title="Show sent">&#8594;</button>
+          <button id="filter-received" class="filter-toggle active" data-dir="received" title="Show received">&#8592;</button>
+          <button id="filter-other" class="filter-toggle active" data-dir="other" title="Show info/errors">&#8226;</button>
+        </div>
+        <button id="clear-btn">Clear</button>
+      </div>
+      <div id="log"></div>
+      <div id="latest-panel" hidden>
+        <div class="resize-handle resize-row" id="resize-latest"></div>
+        <div class="latest-header">
+          <span>Latest response</span>
+          <button id="latest-close">&times;</button>
+        </div>
+        <div id="latest-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

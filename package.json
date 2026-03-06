@@ -1,0 +1,14 @@
+{
+  "name": "lsp-tools",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "lsp-debugger": "./lsp-debugger.js"
+  },
+  "scripts": {
+    "dev": "node lsp-debugger.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
